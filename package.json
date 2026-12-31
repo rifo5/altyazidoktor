@@ -1,0 +1,17 @@
+{
+  "name": "altyazidoktor",
+  "version": "1.0.0",
+  "description": "Kaymış, harfleri bozulmuş, üst üste binen altyazıyı filmin üstünde görerek düzeltir. Yerelde çalışır, kurulacak paketi yoktur.",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "node altyazidoktor.mjs",
+    "test": "node --test \"tests/*.test.mjs\""
+  },
+  "devDependencies": {
+    "playwright-core": "^1.66.1"
+  }
+}

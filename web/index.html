@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="anahtar" content="__ANAHTAR__">
+<meta name="color-scheme" content="light dark">
+<title>AltyazıDoktor</title>
+<link rel="icon" href="simge.svg">
+<link rel="stylesheet" href="style.css">
+<script src="tema.js"></script>
+</head>
+<body class="bos">
+<svg hidden>
+  <symbol id="i-oynat" viewBox="0 0 24 24"><path d="M7 4.5v15l12.5-7.5z" fill="currentColor"/></symbol>
+  <symbol id="i-dur" viewBox="0 0 24 24"><path d="M6.5 5h4v14h-4zM13.5 5h4v14h-4z" fill="currentColor"/></symbol>
+  <symbol id="i-ses" viewBox="0 0 24 24"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z" fill="currentColor"/><path d="M15 9a4.2 4.2 0 0 1 0 6M17.5 6.5a7.8 7.8 0 0 1 0 11" class="cizgi"/></symbol>
+  <symbol id="i-sessiz" viewBox="0 0 24 24"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z" fill="currentColor"/><path d="m15.5 9.5 5 5m0-5-5 5" class="cizgi"/></symbol>
+  <symbol id="i-tam" viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" class="cizgi"/></symbol>
+  <symbol id="i-kalem" viewBox="0 0 24 24"><path d="m5 19 .8-3.6L15.6 5.6l2.8 2.8L8.6 18.2z" class="cizgi"/></symbol>
+  <symbol id="i-cop" viewBox="0 0 24 24"><path d="M5 7h14M9.5 7V4.5h5V7M7 7l.8 12.5h8.4L17 7" class="cizgi"/></symbol>
+  <symbol id="i-geri" viewBox="0 0 24 24"><path d="M8.5 5 4.5 9l4 4M5 9h9a5 5 0 0 1 0 10H9" class="cizgi"/></symbol>
+  <symbol id="i-yinele" viewBox="0 0 24 24"><path d="m15.5 5 4 4-4 4M19 9h-9a5 5 0 0 0 0 10h5" class="cizgi"/></symbol>
+  <symbol id="i-carpi" viewBox="0 0 24 24"><path d="m6.5 6.5 11 11m0-11-11 11" class="cizgi"/></symbol>
+  <symbol id="i-arti" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" class="cizgi"/></symbol>
+  <symbol id="i-igne" viewBox="0 0 24 24"><path d="M12 21v-7M8 14h8l-1.5-4V4.5h-5V10z" class="cizgi"/></symbol>
+</svg>
+
+<header class="tac">
+  <a class="marka" href="./" aria-label="AltyazıDoktor, baştan başla"><img src="simge.svg" alt="" width="34" height="34"><span>AltyazıDoktor</span></a>
+  <div class="tac-sag">
+    <button class="dugme cam" id="dosyaAc"><svg><use href="#i-arti"/></svg><span>Dosya aç</span></button>
+    <button class="dugme cam" id="isik" aria-pressed="false">Işıkları söndür</button>
+  </div>
+</header>
+<nav class="kasetler" id="kasetler" aria-label="Açık altyazılar" hidden></nav>
+
+<main>
+  <section class="giris" id="giris">
+    <div class="perde-sol" aria-hidden="true"></div><div class="perde-sag" aria-hidden="true"></div>
+    <div class="giris-ic">
+      <h1 aria-label="Altyazını buraya bırak"><span id="acilis" aria-hidden="true">Altyazýný buraya býrak</span></h1>
+      <p>Geç gelen yazıyı kaydırır, bozuk harfleri onarır, üst üste binen satırları ayırır. Filmi de bırakırsan altyazıyı üstünde görürsün.</p>
+      <div class="giris-dugme">
+        <button class="dugme sari buyuk" id="secBuyuk">Altyazı seç</button>
+        <button class="dugme cam buyuk" id="ornekle">Örnekle dene</button>
+      </div>
+      <p class="kucuk">SRT, VTT, ASS ya da bunların olduğu ZIP. Dosyan bu bilgisayardan çıkmaz.</p>
+    </div>
+  </section>
+
+  <div class="atolye" id="atolye" hidden>
+    <div class="bant" id="ornekBant" hidden><span>Örnek film: “Simit Planı”. Konuşmalar da altyazı da uydurma, hatalar bilerek kondu.</span> <button class="baglanti" id="ornekKapat">Örneği kapat</button></div>
+
+    <section class="salon" aria-label="Film ve altyazı">
+      <div class="sahne" id="sahne">
+        <div class="perde-sol" aria-hidden="true"></div><div class="perde-sag" aria-hidden="true"></div>
+        <div class="ekran" id="ekran">
+          <video id="video" playsinline preload="auto" hidden></video>
+          <canvas id="cizim" hidden></canvas>
+          <div class="filmsiz" id="filmsiz"><p>Filmi de aç, altyazıyı üstünde gör.</p><button class="dugme cam" id="filmAc">Film aç</button></div>
+          <div class="yazi" id="yazi" lang="tr"></div>
+        </div>
+      </div>
+      <p class="uyari" id="filmUyari" role="status" hidden></p>
+      <div class="kumanda">
+        <button class="yuvarlak" id="oynat" aria-label="Oynat"><svg><use href="#i-oynat"/></svg></button>
+        <output class="sayac" id="sayac">00:00,0</output>
+        <fieldset class="ikili" id="gorunum"><legend class="gizli">Ekrandaki altyazı</legend>
+          <label><input type="radio" name="gorunum" value="eski"><span>Eski<i> hali</i></span></label>
+          <label><input type="radio" name="gorunum" value="yeni" checked><span>Yeni<i> hali</i></span></label>
+        </fieldset>
+        <button class="simge" id="sesDugme" aria-label="Sesi kapat"><svg><use href="#i-ses"/></svg></button>
+        <button class="simge" id="tamEkran" aria-label="Tam ekran"><svg><use href="#i-tam"/></svg></button>
+      </div>
+      <canvas class="serit" id="serit" aria-hidden="true"></canvas>
+      <canvas class="harita" id="harita" role="slider" tabindex="0" aria-label="Filmin neresindesin" aria-valuemin="0"></canvas>
+
+      <div class="esitle">
+        <div class="kaydir" role="group" aria-label="Altyazıyı kaydır">
+          <span class="yon">Erken gelsin</span>
+          <button data-kay="-1000" aria-label="1 saniye erken">−1</button>
+          <button data-kay="-100" aria-label="0,1 saniye erken">−0,1</button>
+          <label class="kayma"><input id="kayma" inputmode="text" autocomplete="off" value="0,0" aria-label="Kayma, saniye"><span>sn</span></label>
+          <button data-kay="100" aria-label="0,1 saniye geç">+0,1</button>
+          <button data-kay="1000" aria-label="1 saniye geç">+1</button>
+          <span class="yon">Geç gelsin</span>
+        </div>
+        <button class="dugme" id="noktaAc"><svg><use href="#i-igne"/></svg>Şu an söylenen cümleyi seç</button>
+        <p class="esit-durum" id="esitDurum" aria-live="polite"></p>
+        <div class="noktalar" id="noktalar"></div>
+      </div>
+    </section>
+
+    <aside class="yan">
+      <section class="recete" aria-labelledby="receteBas">
+        <h2 id="receteBas">Muayene</h2>
+        <p class="recete-ozet" id="receteOzet"></p>
+        <ul id="bulgular"></ul>
+        <label class="kodlama">Dosya nasıl yazılmış? <select id="kodlama"></select></label>
+      </section>
+      <section class="kaydet" aria-labelledby="kaydetBas">
+        <h2 id="kaydetBas">Kaydet</h2>
+        <p class="yeni-ad" id="yeniAd"></p>
+        <label class="kutu" id="filmAdiKutu" hidden><input type="checkbox" id="filmAdi"><span>Filmle aynı adı ver<small id="filmAdiNot"></small></span></label>
+        <label class="alan">Nerede izleyeceksin? <select id="ciktiKodlama">
+          <option value="utf-8">Bilgisayar, telefon, yeni televizyon (UTF-8)</option>
+          <option value="windows-1254">Harfleri hâlâ bozan eski televizyon (Windows-1254)</option>
+        </select></label>
+        <label class="alan">Tür <select id="ciktiTur"><option value=".srt">SRT, her yerde açılır</option><option value=".vtt">VTT, internet sayfaları için</option></select></label>
+        <div class="kaydet-dugme">
+          <button class="dugme sari buyuk" id="yaninaKaydet" hidden>Yanına kaydet</button>
+          <button class="dugme sari buyuk" id="indir">İndir</button>
+          <button class="dugme" id="zipIndir" hidden>Hepsini ZIP indir</button>
+        </div>
+        <ul class="kalanlar" id="kalanlar"></ul>
+      </section>
+    </aside>
+
+    <section class="defter" aria-labelledby="defterBas">
+      <div class="defter-ust">
+        <h2 id="defterBas">Satırlar</h2>
+        <input type="search" id="ara" placeholder="Satırlarda ara" aria-label="Satırlarda ara">
+        <div class="defter-dugme">
+          <button class="simge" id="geriAl" aria-label="Geri al" title="Geri al (Ctrl+Z)"><svg><use href="#i-geri"/></svg></button>
+          <button class="simge" id="yinele" aria-label="Yinele" title="Yinele (Ctrl+Y)"><svg><use href="#i-yinele"/></svg></button>
+          <button class="dugme" id="satirEkle"><svg><use href="#i-arti"/></svg>Satır ekle</button>
+        </div>
+        <div class="suzgec" id="suzgec" role="group" aria-label="Hangi satırlar"></div>
+      </div>
+      <ol class="satirlar" id="satirlar"></ol>
+      <p class="bos-liste" id="bosListe" hidden></p>
+    </section>
+  </div>
+</main>
+
+<dialog id="noktaPencere" aria-labelledby="noktaBas">
+  <form method="dialog" id="noktaForm">
+    <h2 id="noktaBas">Şu an hangi cümle söyleniyor?</h2>
+    <label class="alan">Filmin süresi <input id="noktaZaman" autocomplete="off" inputmode="text"><small id="noktaZamanHata" role="alert"></small></label>
+    <label class="alan">Cümle <input type="search" id="noktaAra" placeholder="Duyduğun kelimeyi yaz" autocomplete="off"></label>
+    <ul id="noktaListe"></ul>
+    <p class="hata" id="noktaHata" role="alert"></p>
+    <button class="dugme" value="vazgec" formnovalidate>Vazgeç</button>
+  </form>
+</dialog>
+
+<div class="birak" id="birak" hidden><p>Bırak, açayım</p></div>
+<div class="bildirim" id="bildirim" role="status" aria-live="polite"><span></span><button class="baglanti" hidden></button></div>
+<input type="file" id="girdi" multiple hidden>
+<noscript><p>Bu sayfa JavaScript ister.</p></noscript>
+<script type="module" src="app.js"></script>
+</body>
+</html>
